@@ -17,10 +17,18 @@ const Admin = () => {
   }, []);
 
   const handleDelete = async (index: number) => {
-    const updatedUsers = users.filter((_, i) => i !== index);
-    setUsers(updatedUsers);
-    await deleteUser(index);
-  };
+  if (users.length <= 1) {
+    alert("At least one account must remain — you cannot delete all users.");
+    return;
+  }
+
+  const confirmDelete = window.confirm("Are you sure you want to delete this record?");
+  if (!confirmDelete) return;
+
+  const updatedUsers = users.filter((_, i) => i !== index);
+  setUsers(updatedUsers);
+  await deleteUser(index);
+};
 
   const handleEdit = (user: any) => {
     setEditingUser(user);
