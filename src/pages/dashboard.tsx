@@ -41,6 +41,25 @@ const Dashboard = () => {
   
 const [showViewModal, setShowViewModal] = useState(false);
 
+const [dateTime, setDateTime] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      const formatted = now.toLocaleString(undefined, {
+        dateStyle: "full",
+        timeStyle: "medium",
+      });
+      setDateTime(formatted);
+    };
+
+    updateTime();
+    const timer = setInterval(updateTime, 1000); // updates every second
+
+    return () => clearInterval(timer);
+  }, []);
+
+
 
   console.log(userImage,subType,userLastName,useMidname)
 
@@ -275,10 +294,18 @@ const [showViewModal, setShowViewModal] = useState(false);
 
         {/* Main Content */}
         <div className="p-4 space-y-4 bg-gray-100 ">
-      {/* Welcome and Rewards */}
+      {/* Welcome and Rewards */}<div className="mt-3 p-3 bg-red-100 text-red-700 rounded-md border border-red-300">
+  ⚠️ Your bank account is currently on hold. Please contact support for assistance.  <p className="text-sm text-gray-600 mt-1">
+        Local Date & Time: {dateTime}
+      </p>
+
+</div>
       <div className="bg-white rounded-xl shadow p-4 space-y-3">
         <div className="flex justify-between"> 
-          <p className="text-lg font-bold">Hello, {userName}</p>
+        <p className="text-lg font-bold">Hello, {userName}</p>
+
+
+
            <span className="text-xl text-gray-400">&gt;</span>
         </div>
         <hr />
